@@ -50,7 +50,11 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function record(r) {
-  const bullets = r.b.map((x) => `        <li>${esc(plain(x.t))}</li>`).join("\n");
+  const clientLine = r.cl
+    ? [`${r.cl.h}: ${r.cl.list.map((c) => `${c.n}, ${c.w} (${c.d})`).join("; ")}. ${r.cl.note}`]
+    : [];
+  const bullets = [...r.b.map((x) => plain(x.t)), ...clientLine]
+    .map((t) => `        <li>${esc(t)}</li>`).join("\n");
   const chips = [...new Set(r.c.map((x) => x.t))].join(" · ");
   const where = r.link
     ? `<a href="${esc(r.link)}">${esc(r.per)}</a>`

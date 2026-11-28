@@ -279,6 +279,19 @@
   .ev-body ul{ list-style:none; margin:0; padding:14px 0 0; border-top:1px solid var(--line); display:grid; gap:10px; }
   .ev-body li{ position:relative; padding-left:18px; font-size:14px; color:var(--ink-2); max-width:72ch; line-height:1.5; }
   .ev-body li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .ev-cl{ margin-top:18px; }
+  .ev-cl-h{ margin:0 0 8px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); }
+  .ev-cl dl{ margin:0; border-top:1px solid var(--line); }
+  .ev-cl dl > div{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.2fr); gap:4px 16px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .ev-cl dt{ font-size:14px; font-weight:600; color:var(--ink); }
+  .ev-cl dd{ margin:0; font-size:13px; color:var(--ink-2); }
+  .ev-cl dd.d{ color:var(--accent); }
+  .ev-cl-n{ margin:10px 0 0; font-size:12.5px; color:var(--ink-3); }
+  @media (max-width:620px){
+    .ev-cl dl > div{ grid-template-columns:minmax(0,1fr) auto; }
+    .ev-cl dd.w{ grid-column:1/-1; grid-row:2; font-size:12.5px; color:var(--ink-3); }
+    .ev-cl dd.d{ grid-column:2; grid-row:1; text-align:right; font-size:12.5px; }
+  }
   .ev-go{ display:inline-flex; align-items:center; gap:7px; margin-top:16px; color:var(--accent); font-size:13px; font-weight:600; text-decoration:none; }
   .ev-go:hover{ text-decoration:underline; }
   a.link{ color:var(--accent); font-weight:500; text-decoration:none; border-bottom:1px solid var(--accent-soft); }
@@ -800,8 +813,9 @@
         <li>Google and Meta lead generation for EdTech clients at ₹200–300 per lead.</li>
         <li>Repositioned around search and AI-assistant visibility for clinics; built the pre-launch site and lead funnel.</li>
         <li>Planning, hiring, budgets, team leadership and client negotiations.</li>
+        <li>Food and café clients: Kaffiiaa, Sector 18, Noida (Social media); Desi Vibes, Sector 18, Noida · Punjabi Bagh (Instagram and Google listings); Kumar Pastry Shop, West Punjabi Bagh · Moti Nagar (Zomato and Swiggy onboarding); Sardar Ji Bakhsh Coffee, Punjabi Bagh outlet (Creatives and content). I set the strategy and tracked the KPIs; the team made the content.</li>
       </ul>
-      <p class="cv-chips">Google Ads · Meta Ads · Cost per lead · AI visibility · Agency ops · Hiring · Positioning · Budget planning</p>
+      <p class="cv-chips">Google Ads · Meta Ads · Cost per lead · AI visibility · Agency ops · Hiring · Positioning · Budget planning · Restaurant social media · Zomato and Swiggy onboarding · Google Business Profile</p>
     </div>
     <div class="cv-rec">
       <h3>AI skill libraries</h3>
@@ -1175,8 +1189,15 @@
         {k:["growth","brand","research","ecom"], t:"Repositioned around search and AI-assistant visibility for clinics; built the pre-launch site and lead funnel."},
         {k:["growth","brand","perf","research","ops"], t:"Planning, hiring, budgets, team leadership and client negotiations."}
       ],
+      cl:{h:"Food and café clients", note:"I set the strategy and tracked the KPIs; the team made the content.", list:[
+        {n:"Kaffiiaa", w:"Sector 18, Noida", d:"Social media"},
+        {n:"Desi Vibes", w:"Sector 18, Noida · Punjabi Bagh", d:"Instagram and Google listings"},
+        {n:"Kumar Pastry Shop", w:"West Punjabi Bagh · Moti Nagar", d:"Zomato and Swiggy onboarding"},
+        {n:"Sardar Ji Bakhsh Coffee", w:"Punjabi Bagh outlet", d:"Creatives and content"}
+      ]},
       c:[{k:["perf","growth"],t:"Google Ads"},{k:["perf","growth"],t:"Meta Ads"},{k:["perf","data"],t:"Cost per lead"},{k:["growth","research"],t:"AI visibility"},
-         {k:["growth","brand"],t:"Agency ops"},{k:["growth"],t:"Hiring"},{k:["brand"],t:"Positioning"},{k:["research","perf"],t:"Budget planning"}]
+         {k:["growth","brand"],t:"Agency ops"},{k:["growth"],t:"Hiring"},{k:["brand"],t:"Positioning"},{k:["research","perf"],t:"Budget planning"},
+         {k:["growth","brand"],t:"Restaurant social media"},{k:["ecom","growth"],t:"Zomato and Swiggy onboarding"},{k:["growth","ecom"],t:"Google Business Profile"}]
     },
     {
       id:"artiifas", t:"Artiifas shop and intake app",
@@ -1333,6 +1354,21 @@
         var li=document.createElement("li"); li.textContent=line.t; ul.appendChild(li);
       });
       body.appendChild(ul);
+      if(rec.cl){
+        var cl=document.createElement("div"); cl.className="ev-cl";
+        var ch=document.createElement("p"); ch.className="ev-cl-h"; ch.textContent=rec.cl.h; cl.appendChild(ch);
+        var dl=document.createElement("dl");
+        rec.cl.list.forEach(function(c){
+          var row=document.createElement("div");
+          var dt=document.createElement("dt"); dt.textContent=c.n;
+          var wh=document.createElement("dd"); wh.className="w"; wh.textContent=c.w;
+          var dd=document.createElement("dd"); dd.className="d"; dd.textContent=c.d;
+          row.appendChild(dt); row.appendChild(wh); row.appendChild(dd); dl.appendChild(row);
+        });
+        cl.appendChild(dl);
+        var cn=document.createElement("p"); cn.className="ev-cl-n"; cn.textContent=rec.cl.note; cl.appendChild(cn);
+        body.appendChild(cl);
+      }
       if(rec.link){
         var a=document.createElement("a"); a.className="ev-go"; a.href=rec.link; a.target="_blank"; a.rel="noopener";
         a.setAttribute("data-sig","link"); a.appendChild(document.createTextNode("Open "+rec.per+" ")); a.appendChild(icon("i-out"));
